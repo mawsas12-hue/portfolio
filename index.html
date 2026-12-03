@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellouqid – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;display:grid;place-items:center;padding:clamp(8px,3vw,40px);font-family:"Outfit",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 90% at 15% 0%,#fff 0%,#e6e6e6 65%,#cdcdcd 100%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+
+/* البطاقة العائمة: كل المقاسات بوحدة cqw لتتناسب مع عرضها */
+.card{--ac:#1f5a45;container-type:inline-size;position:relative;width:min(1180px,100%);aspect-ratio:16/9;
+  background:#efefef;border-radius:10px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.35)}
+
+/* الهيدر */
+.logo{position:absolute;left:5.6cqw;top:1.9cqw;z-index:10;font-family:"Mrs Saint Delafield",cursive;font-size:4cqw;line-height:1;color:var(--ink);text-decoration:none}
+nav{position:absolute;left:21cqw;top:4.2cqw;z-index:10;display:flex;gap:1.8cqw}
+nav a{font-size:max(9px,.95cqw);color:#222;opacity:.75;text-decoration:none;text-transform:lowercase}
+nav a:hover,nav a.on{opacity:1}
+.tools{position:absolute;right:4.5cqw;top:3.2cqw;z-index:10;display:flex;align-items:center;gap:2.2cqw}
+.tools svg{width:max(12px,1.3cqw);height:max(12px,1.3cqw);stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round}
+.sr{display:flex;align-items:center;gap:.6cqw;font-size:max(9px,.9cqw);opacity:.7}
+.globe{width:max(20px,2.1cqw);aspect-ratio:1;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.globe svg{stroke:#fff;width:60%;height:60%}
+
+/* صورة الشخص (PNG بدون خلفية) */
+.slides{position:absolute;left:36cqw;width:48cqw;top:1cqw;bottom:0;z-index:4}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(8%);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.slide.on{opacity:1;transform:none}
+.slide.out{opacity:0;transform:translateX(-8%)}
+.slide img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:50% 0}
+.slide.on img{animation:cam 14s ease-in-out forwards}
+@keyframes cam{from{transform:scale(1.14) translateY(0)}to{transform:scale(1.14) translateY(-9%)}}
+.ph{display:none;width:100%;height:100%;fill:var(--ac);opacity:.8}
+.noimg .ph{display:block}
+
+/* الاسم الكبير */
+.title{position:absolute;left:5.6cqw;bottom:12.4cqw;z-index:3;font-weight:700;font-size:11cqw;line-height:1.12;letter-spacing:-.045em;white-space:nowrap;overflow:hidden}
+.title span{display:inline-block;animation:up .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+
+/* بطاقة الفيديو */
+.video{position:absolute;left:6cqw;top:17.7cqw;z-index:6;display:flex;align-items:center;gap:1.3cqw;text-align:left}
+.thumb{position:relative;width:18.8cqw;height:9.1cqw;border-radius:.3cqw;background:#1a1a1a center 22%/cover no-repeat;transition:background-image .4s}
+.thumb::after{content:"";position:absolute;left:50%;top:50%;width:max(18px,2.1cqw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff}
+.thumb::before{content:"";position:absolute;z-index:1;left:50%;top:50%;transform:translate(-30%,-50%);border-left:max(6px,.7cqw) solid var(--ink);border-top:max(4px,.45cqw) solid transparent;border-bottom:max(4px,.45cqw) solid transparent}
+.video b{display:block;font-size:max(10px,1cqw);font-weight:700}
+.video small{font-size:max(9px,.85cqw);color:#9a9a9a}
+
+/* بطاقات المشاريع الجانبية */
+.cards{position:absolute;left:75cqw;top:14.6cqw;z-index:6;display:flex;gap:1.1cqw}
+.pc{flex:none;width:18.9cqw;height:12.2cqw;background:#fff;border-radius:.4cqw;padding:1.2cqw 1.2cqw 1.1cqw;display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  box-shadow:0 .6cqw 1.6cqw -.9cqw rgba(0,0,0,.25);animation:cin .8s cubic-bezier(.2,.7,.2,1) both}
+.pc:nth-child(2){animation-delay:.12s}
+@keyframes cin{from{opacity:0;transform:translateX(30%)}to{opacity:1;transform:none}}
+.pc .r{display:flex;justify-content:space-between;align-items:baseline}
+.pc b{font-size:max(10px,1.1cqw);font-weight:700}
+.pc .r small{font-size:max(8px,.85cqw)}
+.pc .sub{display:block;margin-top:.3cqw;font-size:max(8px,.8cqw);color:#aaa}
+.pc .r2{display:flex;justify-content:space-between;align-items:center}
+.dt{display:flex;gap:.45cqw}
+.dt i{width:max(5px,.5cqw);aspect-ratio:1;border-radius:50%;background:var(--ink)}
+.pc em{font-style:normal;width:max(18px,2cqw);aspect-ratio:1;border:1px solid #bbb;border-radius:50%;display:grid;place-items:center;font-size:max(11px,1.2cqw);color:#555}
+
+/* البطاقة السوداء */
+.nx{position:absolute;right:0;bottom:0;z-index:6;width:24.8cqw;height:13cqw;border-radius:.6cqw 0 0 0;background:#151515 center/cover;color:#fff;text-align:left;padding:1.5cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.nx small{font-size:max(8px,.75cqw);opacity:.65}
+.nx b{font-size:max(11px,1.25cqw);font-weight:700}
+
+/* أزرار التحكم */
+.ctrl{position:absolute;left:6cqw;bottom:3.3cqw;z-index:6;display:flex;align-items:center;gap:.9cqw}
+.dots{display:flex;gap:.55cqw;margin-right:1.8cqw}
+.dots button{width:max(4px,.4cqw);aspect-ratio:1;border-radius:50%;background:#b5b5b5;transition:.3s}
+.dots .on{background:var(--ink);transform:scale(1.6)}
+.arr{width:max(24px,2.7cqw);aspect-ratio:1;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:max(10px,1cqw)}
+.arr.ac{background:var(--ac);transition:background .6s}
+
+@media (max-width:700px){
+  .card{aspect-ratio:9/17}
+  nav,.sr,.cards,.video span:last-child{display:none}
+  .logo{left:6cqw;top:4cqw;font-size:11cqw}
+  .tools{right:5cqw;top:6cqw;gap:5cqw}
+  .tools svg{width:5cqw;height:5cqw}.globe{width:8cqw}
+  .slides{left:4cqw;width:92cqw;top:16cqw;bottom:42cqw}
+  .video{left:6cqw;top:20cqw}
+  .thumb{width:32cqw;height:17cqw}
+  .title{left:6cqw;bottom:46cqw;font-size:19cqw}
+  .ctrl{bottom:34cqw;gap:3cqw}
+  .dots{gap:2cqw;margin-right:4cqw}.dots button{width:6px}
+  .arr{width:10cqw;font-size:4cqw}
+  .nx{left:6cqw;right:6cqw;bottom:6cqw;width:auto;height:24cqw;border-radius:3cqw;padding:4cqw}
+  .nx small{font-size:3cqw}.nx b{font-size:5cqw}
+}
+@media (prefers-reduced-motion:reduce){.slide.on img,.title span,.pc{animation:none}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <a class="logo" href="#">Bellouqid</a>
+  <nav aria-label="Main"><a href="#works" class="on">works</a><a href="#about">about</a><a href="#portfolio">portfolio</a><a href="#contact">contact</a></nav>
+  <div class="tools">
+    <span class="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>search</span>
+    <button class="globe" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+    <button aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></button>
+  </div>
+
+  <div class="slides" id="slides"></div>
+  <h1 class="title" id="title" aria-live="polite"></h1>
+
+  <button class="video" aria-label="Watch video about me"><span class="thumb" id="thumb"></span><span><b>watch video</b><small>about me</small></span></button>
+  <div class="cards" id="cards"></div>
+  <button class="nx" id="nx"><small>Swipe it</small><b>next project</b></button>
+
+  <div class="ctrl">
+    <div class="dots" id="dots"></div>
+    <button class="arr" id="prev" aria-label="Previous">‹</button>
+    <button class="arr ac" id="next" aria-label="Next">›</button>
+  </div>
+</main>
+
+<script>
+/* عدّل المشاريع هنا. الصور: PNG بدون خلفية بجانب الملف */
+const P=[
+  {title:"bellouqid",card:"about me",sub:"developer",year:"2026",img:"photo1.png",ac:"#1f5a45"},
+  {title:"branding",card:"branding",sub:"brand identity",year:"2025",img:"photo2.png",ac:"#b88a5a"},
+  {title:"ui design",card:"ui design",sub:"mobile app",year:"2025",img:"photo3.png",ac:"#d3352f"},
+  {title:"web app",card:"web app",sub:"dashboard",year:"2024",img:"photo4.png",ac:"#2d4f9e"}
+];
+let cur=0;
+const $=s=>document.querySelector(s);
+const card=$("#card"),slides=$("#slides"),dots=$("#dots");
+
+P.forEach((p,i)=>{
+  const s=document.createElement("div");s.className="slide";
+  s.innerHTML=`<img src="${p.img}" alt="${p.card}"><svg class="ph" viewBox="0 0 400 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="200" cy="150" rx="70" ry="86"/><path d="M40 520c0-120 60-190 160-190s160 70 160 190z"/></svg>`;
+  const im=s.querySelector("img");im.onerror=()=>{im.remove();s.classList.add("noimg")};
+  slides.append(s);
+  const d=document.createElement("button");d.setAttribute("aria-label","Project "+(i+1));d.onclick=()=>go(i);dots.append(d);
+});
+
+function render(prev){
+  const p=P[cur],n=P[(cur+1)%P.length];
+  card.style.setProperty("--ac",p.ac);
+  [...slides.children].forEach((s,i)=>{s.classList.remove("on","out");if(i===prev&&prev!==cur)s.classList.add("out");if(i===cur)s.classList.add("on")});
+  [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cur));
+  const t=$("#title");t.innerHTML="";
+  [...p.title].forEach((ch,i)=>{const s=document.createElement("span");s.textContent=ch===" "?"\u00A0":ch;s.style.animationDelay=i*40+"ms";t.append(s)});
+  $("#thumb").style.backgroundImage=`url(${p.img})`;
+  $("#cards").innerHTML=[0,1].map(k=>{const i=(cur+k)%P.length,q=P[i];
+    return `<button class="pc" data-i="${i}"><span class="r"><b>${q.card}</b><small>${q.year}</small></span><small class="sub">${q.sub}</small><span class="r2"><span class="dt"><i style="background:${q.ac}"></i><i></i><i></i></span><em>+</em></span></button>`}).join("");
+  $("#cards").querySelectorAll(".pc").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $("#nx").style.backgroundImage=`linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.2)),url(${n.img})`;
+}
+/* انتقال تلقائي: غيّر المدة بالميلي ثانية (9000 = 9 ثوانٍ) */
+const AUTO_MS=9000;
+let timer=null;
+function play(){clearInterval(timer);timer=setInterval(()=>go(cur+1),AUTO_MS)}
+document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(timer):play());
+function go(i){const prev=cur;cur=(i+P.length)%P.length;render(prev);play()}
+$("#next").onclick=$("#nx").onclick=()=>go(cur+1);
+$("#prev").onclick=()=>go(cur-1);
+
+let x0=null;
+card.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+card.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));x0=null});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+render(-1);
+play();
+</script>
+</body>
+</html>
